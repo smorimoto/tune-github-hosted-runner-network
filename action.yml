@@ -11,7 +11,7 @@ runs:
       if: ${{ runner.os == 'Linux' }}
       shell: bash
       run: |
-        interface=$(ip route show default | sed -n 's/.* dev \([^ ]*\).*/\1/p')
+        interface=$(ip -j route show default | jq -er '.[0].dev')
         sudo ethtool -K "$interface" tx off rx off
 
     - name: Tune Windows Network
