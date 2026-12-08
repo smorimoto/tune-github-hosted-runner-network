@@ -10,7 +10,9 @@ runs:
     - name: Tune Linux Network
       if: ${{ runner.os == 'Linux' }}
       shell: bash
-      run: sudo ethtool -K eth0 tx off rx off
+      run: |
+        interface=$(ip -j route show default | jq -er '.[0].dev')
+        sudo ethtool -K "$interface" tx off rx off
 
     - name: Tune Windows Network
       if: ${{ runner.os == 'Windows' }}
