@@ -15,7 +15,7 @@ everyone's workflow even if we mark the action as deprecated, and since it is
 unsure whether we can continue to provide full support after that, we aim not to
 add any runtime dependencies. So we do not merge pull requests that migrate to
 the
-[JavaScript action](https://docs.github.com/en/actions/creating-actions/about-custom-actions).
+[JavaScript action](https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions).
 
 ### Usage
 
@@ -30,5 +30,5 @@ steps:
     uses: smorimoto/tune-github-hosted-runner-network@v1
 
   - name: Checkout tree
-    uses: actions/checkout@v4
+    uses: actions/checkout@v7
 ```
