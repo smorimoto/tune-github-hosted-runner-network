@@ -11,7 +11,13 @@ runs:
       if: ${{ runner.os == 'Linux' }}
       shell: bash
       run: |
-        interface=$(ip -j route show default | jq -er '.[0].dev')
+        # jq -er exits 1 when dev is missing, which fails the job.
+        # https://github.com/smorimoto/tune-github-hosted-runner-network/issues/7
+        interface=$(ip -j route show default | jq -r '.[0].dev // empty')
+        if [ -z "$interface" ]; then
+          echo "No default interface found; skipping network offload tuning"
+          exit 0
+        fi
         sudo ethtool -K "$interface" tx off rx off
 
     - name: Tune Windows Network
